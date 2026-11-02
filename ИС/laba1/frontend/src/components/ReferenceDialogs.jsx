@@ -1,16 +1,37 @@
 import { useEffect, useState } from 'react';
-import { buildQueryParams, requestApi } from '../api.js';
+import { ApiError, buildQueryParams, canEdit, requestApi } from '../api.js';
 import { referenceColumns } from '../format.js';
 import { useResource } from '../hooks.js';
 import { focusError, numberValue } from '../validation.js';
 import { Details, ErrorMessage, Field, FlatDetails, Modal, Pagination, Table } from './Common.jsx';
 
-export function ReferenceEditor({ kind, onClose, onSaved, onCreated }) {
-    const [values, setValues] = useState({ name: '', year: '', numberOfFloors: '', x: '', y: '' });
+const referenceEmpty = { name: '', year: '', numberOfFloors: '', x: '', y: '' };
+
+export function ReferenceEditor({ kind, id, onClose, onSaved, onCreated }) {
+    const [values, setValues] = useState(referenceEmpty);
     const [errors, setErrors] = useState({});
     const [error, setError] = useState(null);
     const [busy, setBusy] = useState(false);
+    const [loading, setLoading] = useState(id != null);
+    const [ready, setReady] = useState(id == null);
     const houses = kind === 'houses';
+    const title = id == null ? houses ? 'Новый дом' : 'Новые координаты' :
+        (houses ? 'Редактировать дом №' : 'Редактировать координаты №') + id;
+    useEffect(() => {
+        if (id == null) return;
+        const controller = new AbortController();
+        requestApi(kind + '/' + id, { signal: controller.signal }).then(item => {
+            if (controller.signal.aborted) return;
+            if (!canEdit(item)) {
+                throw new ApiError('Можно изменять только свои записи', 403);
+            }
+            setValues(Object.fromEntries(Object.keys(referenceEmpty).map(name =>
+                [name, item[name] == null ? '' : String(item[name])])));
+            setReady(true);
+        }).catch(exception => { if (!controller.signal.aborted) setError(exception); })
+            .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+        return () => controller.abort();
+    }, [kind, id]);
     const fields = houses ? [
         ['year', 'Год', { integer: true, positive: true }, { min: 1, step: 1 }],
         ['numberOfFloors', 'Число этажей', { integer: true, positive: true, max: 2147483647 }, { min: 1, max: 2147483647, step: 1 }],
@@ -22,7 +43,7 @@ export function ReferenceEditor({ kind, onClose, onSaved, onCreated }) {
     };
     async function submit(event) {
         event.preventDefault();
-        if (busy) return;
+        if (busy || loading || !ready) return;
         const found = {};
         const body = houses ? { name: values.name } : {};
         for (const [name, , rules] of fields) body[name] = numberValue(values[name], name, found, rules);
@@ -31,23 +52,29 @@ export function ReferenceEditor({ kind, onClose, onSaved, onCreated }) {
         if (Object.keys(found).length) { focusError(event.currentTarget, found); return; }
         setBusy(true);
         try {
-            const item = await requestApi(kind, { method: 'POST', body });
-            onCreated?.(item);
-            onSaved(houses ? 'Дом создан.' : 'Координаты созданы.');
+            const item = await requestApi(id == null ? kind : kind + '/' + id,
+                { method: id == null ? 'POST' : 'PUT', body });
+            if (id == null) onCreated?.(item);
+            onSaved(houses ? id == null ? 'Дом создан.' : 'Дом сохранён.' :
+                id == null ? 'Координаты созданы.' : 'Координаты сохранены.');
             onClose();
         } catch (exception) { setError(exception); }
         finally { setBusy(false); }
     }
-    return <Modal title={houses ? 'Новый дом' : 'Новые координаты'} onClose={onClose} busy={busy} small>
+    return <Modal title={title} onClose={onClose} busy={busy} small>
+        {loading ? <p className="dialog-body">Загрузка…</p> : !ready ?
+            <div className="dialog-body"><ErrorMessage error={error} /></div> :
         <form noValidate onSubmit={submit}>
-            <div className="dialog-body"><ErrorMessage error={error} /><div className="form-grid">
+            <div className="dialog-body"><ErrorMessage error={error} />
+                {id != null && <p className="hint">Изменения отразятся во всех квартирах, использующих {houses ? 'этот дом' : 'эти координаты'}.</p>}
+                <div className="form-grid">
                 {houses && <Field label="Название" name="name" value={values.name} onChange={change} hint="Можно оставить пустым" disabled={busy} />}
                 {fields.map(([name, label, , attrs]) => <Field key={name} label={label} name={name} value={values[name]} onChange={change}
                     type="number" {...attrs} error={errors[name]} disabled={busy} required />)}
             </div></div>
             <footer className="dialog-footer"><button type="button" onClick={onClose} disabled={busy}>Отмена</button>
-                <button className="primary" disabled={busy}>{busy ? 'Сохранение…' : 'Создать'}</button></footer>
-        </form>
+                <button className="primary" disabled={busy}>{busy ? 'Сохранение…' : id == null ? 'Создать' : 'Сохранить изменения'}</button></footer>
+        </form>}
     </Modal>;
 }
 
@@ -102,34 +129,40 @@ export function ObjectView({ kind, id, revision, onClose, onEdit, onDelete }) {
     const title = (isFlat ? 'Квартира №' : kind === 'houses' ? 'Дом №' : 'Координаты №') + id;
     return <Modal title={title} onClose={onClose} small={!isFlat}
         footer={<><button type="button" onClick={onClose}>Закрыть</button>
-            {isFlat && resource.data && <><button type="button" onClick={() => onDelete(resource.data)}>Удалить</button>
+            {canEdit(resource.data) && <><button type="button" onClick={() => onDelete(resource.data)}>Удалить</button>
                 <button type="button" className="primary" onClick={onEdit}>Редактировать</button></>}</>}>
         <div className="dialog-body" aria-busy={resource.loading}>
             <ErrorMessage error={resource.error} />
+            {resource.data && <p className="hint">Создатель: {resource.data.ownerUsername || 'Неизвестен (старая запись)'}</p>}
+            {resource.data && !canEdit(resource.data) &&
+                <p className="hint">Изменение и удаление доступны только создателю записи.</p>}
             {resource.data ? isFlat ? <FlatDetails flat={resource.data} /> : <Details item={resource.data} columns={referenceColumns[kind]} /> :
                 resource.loading && <p>Загрузка…</p>}
         </div>
     </Modal>;
 }
 
-export function DeleteDialog({ flat, onClose, onSaved }) {
+export function DeleteDialog({ kind, item, onClose, onSaved }) {
     const [error, setError] = useState(null);
     const [busy, setBusy] = useState(false);
+    const objectName = { flats: 'квартиру', houses: 'дом', coordinates: 'координаты' }[kind];
     async function submit(event) {
         event.preventDefault();
         if (busy) return;
         setBusy(true);
         setError(null);
         try {
-            await requestApi('flats/' + flat.id, { method: 'DELETE' });
-            onSaved('Квартира удалена.');
+            await requestApi(kind + '/' + item.id, { method: 'DELETE' });
+            onSaved(kind === 'flats' ? 'Квартира удалена.' : kind === 'houses' ? 'Дом и связанные квартиры удалены.' : 'Координаты удалены.');
             onClose();
         } catch (exception) { setError(exception); }
         finally { setBusy(false); }
     }
-    return <Modal title="Удалить квартиру?" onClose={onClose} busy={busy} small>
+    return <Modal title={'Удалить ' + objectName + '?'} onClose={onClose} busy={busy} small>
         <form onSubmit={submit}>
-            <div className="dialog-body"><p>Квартира «{flat.name}», ID {flat.id}, будет удалена.</p>
+            <div className="dialog-body"><p>Удалить запись №{item.id}{item.name ? ' «' + item.name + '»' : ''}?</p>
+                {kind === 'houses' && <p className="hint">Вместе с домом будут удалены все относящиеся к нему квартиры, включая квартиры других пользователей. Координаты сохранятся.</p>}
+                {kind === 'coordinates' && <p className="hint">Если координаты используются в квартирах, удаление будет отклонено.</p>}
                 <p className="hint">Это действие нельзя отменить.</p><ErrorMessage error={error} /></div>
             <footer className="dialog-footer"><button type="button" onClick={onClose} disabled={busy}>Отмена</button>
                 <button className="primary" disabled={busy}>{busy ? 'Удаление…' : 'Удалить'}</button></footer>

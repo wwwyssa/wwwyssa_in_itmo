@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
+import { canEdit } from '../api.js';
 import { display, errorText, flatColumns } from '../format.js';
 
 export function ErrorMessage({ error }) {
@@ -44,16 +45,28 @@ export function Table({ items, columns, sort, direction, onSort, onAction, actio
         <th className="actions-cell">Действия</th>
     </tr></thead><tbody>
         {items.length === 0 ? <tr><td className="empty-state" colSpan={columns.length + 1}>{empty}</td></tr> :
-            items.map(item => <tr key={item.id}>
-                {columns.map(([key]) => <td key={key} className={key === 'name' || key === 'houseName' ? 'name-cell' : undefined}
-                    title={display(item[key], key)}>{display(item[key], key)}</td>)}
-                <td className="actions-cell"><div className="button-row">
-                    <button type="button" className="table-action" onClick={() => onAction(actions === 'pick' ? 'pick' : 'view', item)}>
-                        {actions === 'pick' ? 'Выбрать' : 'Открыть'}
-                    </button>
-                    {actions === 'flat' && <button type="button" className="table-action" onClick={() => onAction('edit', item)}>Изменить</button>}
-                </div></td>
-            </tr>)}
+            items.map(item => {
+                const editable = canEdit(item);
+                const reason = item.ownerId == null ? 'Старая запись без владельца' :
+                    'Создатель: ' + (item.ownerUsername || 'ID ' + item.ownerId);
+                return <tr key={item.id}>
+                    {columns.map(([key]) => <td key={key} className={key === 'name' || key === 'houseName' ? 'name-cell' : undefined}
+                        title={display(item[key], key)}>{display(item[key], key)}</td>)}
+                    <td className="actions-cell"><div className="button-row">
+                        <button type="button" className="table-action" onClick={() => onAction(actions === 'pick' ? 'pick' : 'view', item)}>
+                            {actions === 'pick' ? 'Выбрать' : 'Открыть'}
+                        </button>
+                        {actions === 'manage' && <>
+                            <button type="button" className="table-action" disabled={!editable} title={editable ? undefined : reason}
+                                onClick={() => onAction('edit', item)}>Изменить</button>
+                            <button type="button" className="table-action" disabled={!editable} title={editable ? undefined : reason}
+                                onClick={() => onAction('delete', item)}>Удалить</button>
+                        </>}
+                    </div>
+                        {actions === 'manage' && !editable && <span className="hint">Только просмотр. {reason}</span>}
+                    </td>
+                </tr>;
+            })}
     </tbody></table>;
 }
 

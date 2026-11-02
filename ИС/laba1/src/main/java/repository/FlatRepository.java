@@ -3,6 +3,7 @@ package repository;
 import dto.PageData;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -34,6 +35,30 @@ public class FlatRepository {
         return entityManager.find(Flat.class, id);
     }
 
+    public void removeByHouse(long houseId) {
+        CriteriaBuilder builder = entityManager.getCriteriaBuilder();
+        CriteriaQuery<Flat> query = builder.createQuery(Flat.class);
+        Root<Flat> root = query.from(Flat.class);
+        query.select(root).where(builder.equal(root.get("house").get("id"), houseId));
+        List<Flat> flats = entityManager.createQuery(query)
+                .setLockMode(LockModeType.PESSIMISTIC_WRITE).getResultList();
+        for (Flat flat : flats) {
+            entityManager.remove(flat);
+        }
+    }
+
+    public boolean existsByCoordinates(long coordinatesId) {
+        return existsByReference("coordinates", coordinatesId);
+    }
+
+    private boolean existsByReference(String field, long id) {
+        CriteriaBuilder builder = entityManager.getCriteriaBuilder();
+        CriteriaQuery<Long> query = builder.createQuery(Long.class);
+        Root<Flat> root = query.from(Flat.class);
+        query.select(builder.count(root)).where(builder.equal(root.get(field).get("id"), id));
+        return entityManager.createQuery(query).getSingleResult() > 0;
+    }
+
     public void persist(Flat flat) {
         entityManager.persist(flat);
     }
@@ -59,6 +84,7 @@ public class FlatRepository {
 
         CriteriaQuery<Flat> query = builder.createQuery(Flat.class);
         Root<Flat> root = query.from(Flat.class);
+        root.fetch("owner", JoinType.LEFT);
         root.fetch("coordinates", JoinType.INNER);
         root.fetch("house", JoinType.LEFT);
         Join<Flat, House> house = root.join("house", JoinType.LEFT);

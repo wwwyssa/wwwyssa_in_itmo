@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { requestApi } from '../api.js';
+import { ApiError, canEdit, requestApi } from '../api.js';
 import { errorText, display } from '../format.js';
 import { focusError, numberValue } from '../validation.js';
 import { ErrorMessage, Field, Modal } from './Common.jsx';
@@ -26,6 +26,9 @@ export default function FlatEditor({ id, onClose, onSaved, onSelect }) {
         const controller = new AbortController();
         requestApi('flats/' + id, { signal: controller.signal }).then(flat => {
             if (controller.signal.aborted) return;
+            if (!canEdit(flat)) {
+                throw new ApiError('Можно изменять и удалять только свои квартиры', 403);
+            }
             const next = { ...empty, coordinateMode: 'existing' };
             for (const name of Object.keys(empty)) {
                 if (Object.hasOwn(flat, name)) next[name] = flat[name] == null ? '' : String(flat[name]);

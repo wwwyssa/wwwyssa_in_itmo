@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { buildQueryParams } from '../api.js';
+import { buildQueryParams, canEdit } from '../api.js';
 import { display, flatColumns } from '../format.js';
 import { focusError, numberValue } from '../validation.js';
 import { useResource } from '../hooks.js';
@@ -23,10 +23,10 @@ function OperationResult({ request, revision, onAction }) {
         {typeof result === 'number' ? <><div className="result-count">{display(result)}</div>
             <p className="hint">Квартир {request.house ? 'в выбранном доме' : 'без дома'}</p></> :
             Array.isArray(result) ? <><h3>Найдено: {result.length}</h3><div className="table-scroll result-table">
-                <Table items={result} columns={flatColumns} actions="flat" onAction={onAction} empty="Квартир с таким началом названия нет." /></div></> :
+                <Table items={result} columns={flatColumns} actions="manage" onAction={onAction} empty="Квартир с таким началом названия нет." /></div></> :
                 result && <><h3>Найдена квартира</h3><Details item={result} columns={flatColumns.filter(([key]) => ['id', 'name', 'area', 'price', 'balcony', 'houseName'].includes(key))} />
                     <div className="button-row result-actions"><button type="button" onClick={() => onAction('view', result)}>Открыть квартиру</button>
-                        <button type="button" onClick={() => onAction('edit', result)}>Редактировать</button></div></>}
+                        {canEdit(result) && <button type="button" onClick={() => onAction('edit', result)}>Редактировать</button>}</div></>}
     </div>;
 }
 

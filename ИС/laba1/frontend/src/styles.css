@@ -376,6 +376,17 @@ th.actions-cell {
     background: #fafafa;
 }
 
+.actions-cell .button-row {
+    flex-wrap: nowrap;
+}
+
+.actions-cell .hint {
+    display: block;
+    margin-top: 6px;
+    max-width: 260px;
+    white-space: normal;
+}
+
 .table-action {
     min-height: 30px;
     padding: 5px 9px;

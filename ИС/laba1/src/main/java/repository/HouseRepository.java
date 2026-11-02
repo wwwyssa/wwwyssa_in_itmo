@@ -3,9 +3,11 @@ package repository;
 import dto.PageData;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import java.util.List;
@@ -26,6 +28,14 @@ public class HouseRepository {
         entityManager.persist(house);
     }
 
+    public void remove(House house) {
+        entityManager.remove(house);
+    }
+
+    public void lockForDelete(House house) {
+        entityManager.lock(house, LockModeType.PESSIMISTIC_WRITE);
+    }
+
     public void flush() {
         entityManager.flush();
     }
@@ -41,6 +51,7 @@ public class HouseRepository {
 
         CriteriaQuery<House> query = builder.createQuery(House.class);
         Root<House> root = query.from(House.class);
+        root.fetch("owner", JoinType.LEFT);
         query.select(root).where(nameFilter(builder, root, name))
                 .orderBy(QuerySupport.sortOrders(builder, root, page));
         List<House> items = entityManager.createQuery(query)

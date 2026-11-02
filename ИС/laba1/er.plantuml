@@ -20,6 +20,7 @@ entity "coordinates" as Coordinates {
     --
     * x : REAL
     * y : REAL
+    owner_id : BIGINT <<FK>>
 }
 
 entity "house" as House {
@@ -28,6 +29,7 @@ entity "house" as House {
     * name : TEXT
     * year : BIGINT
     * number_of_floors : INTEGER
+    owner_id : BIGINT <<FK>>
 }
 
 entity "flat" as Flat {
@@ -45,6 +47,7 @@ entity "flat" as Flat {
     * view_type : VARCHAR(16)
     transport_type : VARCHAR(16)
     house_id : BIGINT <<FK>>
+    owner_id : BIGINT <<FK>>
 }
 
 entity "app_user" as User {
@@ -56,6 +59,15 @@ entity "app_user" as User {
 
 Coordinates ||--o{ Flat : coordinates_id -> id
 House |o--o{ Flat : house_id -> id
+User |o--o{ Flat : owner_id -> id
+User |o--o{ House : owner_id -> id
+User |o--o{ Coordinates : owner_id -> id
+
+note bottom of User
+  Владелец новых записей определяется по JWT.
+  NULL допускается для старых записей:
+  они доступны только для просмотра и выбора.
+end note
 
 
 @enduml

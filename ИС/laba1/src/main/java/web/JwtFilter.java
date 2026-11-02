@@ -33,7 +33,7 @@ public class JwtFilter implements ContainerRequestFilter {
             JwtService.Identity identity = jwtService.verify(authorization.substring(7).trim());
             boolean secure = request.getSecurityContext().isSecure();
             request.setSecurityContext(new SecurityContext() {
-                public Principal getUserPrincipal() { return identity::username; }
+                public Principal getUserPrincipal() { return identity; }
                 public boolean isUserInRole(String role) { return "user".equals(role); }
                 public boolean isSecure() { return secure; }
                 public String getAuthenticationScheme() { return "Bearer"; }

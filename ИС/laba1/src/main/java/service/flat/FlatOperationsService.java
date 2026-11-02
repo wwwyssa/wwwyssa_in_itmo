@@ -3,7 +3,9 @@ package service.flat;
 import dto.FlatData;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
 import java.util.List;
+import mapper.FlatMapper;
 import model.Flat;
 import repository.FlatRepository;
 import service.exception.BadRequestException;
@@ -11,6 +13,8 @@ import service.exception.NotFoundException;
 
 @Stateless
 public class FlatOperationsService {
+    @Inject
+    private FlatMapper flatMapper;
     @EJB
     private FlatRepository flatRepository;
 
@@ -29,7 +33,7 @@ public class FlatOperationsService {
         if (prefix == null) {
             throw new BadRequestException("prefix is required");
         }
-        return flatRepository.namesStartingWith(prefix).stream().map(FlatData::new).toList();
+        return flatRepository.namesStartingWith(prefix).stream().map(flatMapper::toData).toList();
     }
 
     public FlatData mostExpensiveWithoutBalcony() {
@@ -43,7 +47,7 @@ public class FlatOperationsService {
         if (id1.equals(id2) || id1.equals(id3) || id2.equals(id3)) {
             throw new BadRequestException("Three distinct flat IDs are required");
         }
-        for (int id : new int[]{id1, id2, id3}) {
+        for (int id : new int[]{id1, id2, id3}) { //todo вынести в sql
             if (flatRepository.find(id) == null) {
                 throw new NotFoundException("flat not found: " + id);
             }
@@ -55,6 +59,6 @@ public class FlatOperationsService {
         if (flat == null) {
             throw new NotFoundException("No matching flats");
         }
-        return new FlatData(flat);
+        return flatMapper.toData(flat);
     }
 }

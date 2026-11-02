@@ -1,0 +1,360 @@
+{
+  "info": {
+    "name": "ЛР 1 — 10 запросов",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Отправляйте запросы вручную по порядку. baseUrl содержит /api, без завершающего /. Токен и ID сохраняются после успешных ответов. При повторном использовании существующего логина пропустите регистрацию и выполните вход. PUT заменяет все редактируемые поля. DELETE удаляет квартиру, созданную запросом 05; дом и координаты остаются. Коллекция не содержит проверок pm.test. Пароль — демонстрационный, замените его в Variables."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081/api",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "postman_demo_466650",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "DemoPass123!",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "houseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "coordinatesId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "flatId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Регистрация",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/register",
+        "description": "Ожидается 201. Если такой логин уже существует, перейдите к запросу 02 или измените username.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "    const data = pm.response.json();",
+              "    pm.collectionVariables.set(\"token\", String(data.token));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Вход",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "description": "Ожидается 200. JWT сохраняется в переменную token для остальных запросов.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "    const data = pm.response.json();",
+              "    pm.collectionVariables.set(\"token\", String(data.token));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Создать дом",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/houses",
+        "description": "Ожидается 201. ID сохраняется в houseId.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman house\",\n  \"year\": 2020,\n  \"numberOfFloors\": 12\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "    const data = pm.response.json();",
+              "    pm.collectionVariables.set(\"houseId\", String(data.id));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Создать координаты",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/coordinates",
+        "description": "Ожидается 201. ID сохраняется в coordinatesId. y должно быть не больше 249.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"x\": 100.5,\n  \"y\": 150\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "    const data = pm.response.json();",
+              "    pm.collectionVariables.set(\"coordinatesId\", String(data.id));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Создать квартиру",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/flats",
+        "description": "Ожидается 201. Использует дом и координаты из запросов 03–04. ID сохраняется в flatId.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman flat\",\n  \"coordinatesId\": {{coordinatesId}},\n  \"area\": 65,\n  \"price\": 8000000,\n  \"balcony\": false,\n  \"timeToMetroOnFoot\": 10,\n  \"numberOfRooms\": 2,\n  \"furniture\": true,\n  \"view\": \"PARK\",\n  \"transport\": \"NORMAL\",\n  \"houseId\": {{houseId}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "    const data = pm.response.json();",
+              "    pm.collectionVariables.set(\"flatId\", String(data.id));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06. Список: пагинация, сортировка, фильтр",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/flats?page=0&size=10&sort=price&direction=desc&name=Postman",
+        "description": "Ожидается 200. Первая страница, 10 записей, цена по убыванию, название содержит Postman. Уберите name для просмотра всех квартир."
+      },
+      "response": []
+    },
+    {
+      "name": "07. Получить созданную квартиру",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/flats/{{flatId}}",
+        "description": "Ожидается 200. Получение квартиры по ID из запроса 05."
+      },
+      "response": []
+    },
+    {
+      "name": "08. Обновить квартиру",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/flats/{{flatId}}",
+        "description": "Ожидается 200. Изменяет название и цену. Передаётся полный набор полей, поскольку это PUT.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman flat updated\",\n  \"coordinatesId\": {{coordinatesId}},\n  \"area\": 65,\n  \"price\": 8500000,\n  \"balcony\": false,\n  \"timeToMetroOnFoot\": 10,\n  \"numberOfRooms\": 2,\n  \"furniture\": true,\n  \"view\": \"PARK\",\n  \"transport\": \"NORMAL\",\n  \"houseId\": {{houseId}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09. Спецоперация: максимальная площадь",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/flats/operations/max-area",
+        "description": "Ожидается 200 при наличии квартир. Возвращает квартиру с максимальной площадью среди всех записей через функцию PostgreSQL."
+      },
+      "response": []
+    },
+    {
+      "name": "10. Удалить созданную квартиру",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/flats/{{flatId}}",
+        "description": "Ожидается 200. Удаляет квартиру из запроса 05. Повторный GET 07 после успешного удаления вернёт 404. Связанные дом и координаты сохраняются."
+      },
+      "response": []
+    }
+  ]
+}

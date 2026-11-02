@@ -30,6 +30,15 @@ public class Flat {
     @Positive
     private Integer id;
 
+    // Read the foreign key without loading the owner entity during authorization.
+    @Column(name = "owner_id", insertable = false, updatable = false)
+    private Long ownerId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id", updatable = false,
+            foreignKey = @ForeignKey(name = "fk_flat_owner"))
+    private User owner;
+
     @NotBlank
     @Column(name = "name", nullable = false, columnDefinition = "text")
     private String name;
@@ -101,6 +110,19 @@ public class Flat {
 
     public Integer getId() {
         return id;
+    }
+
+    public User getOwner() {
+        return owner;
+    }
+
+    public Long getOwnerId() {
+        return ownerId;
+    }
+
+    public void setOwner(User owner) {
+        this.owner = owner;
+        this.ownerId = owner == null ? null : owner.getId();
     }
 
     public String getName() {

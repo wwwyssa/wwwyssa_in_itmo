@@ -6,6 +6,10 @@ export function getAuth() {
         return null;
     }
 }
+export function canEdit(item) {
+    const userId = getAuth()?.userId;
+    return Number.isSafeInteger(userId) && userId > 0 && item?.ownerId === userId;
+}
 export function setAuth(auth) {
     if (auth) {
         sessionStorage.setItem('flats.auth', JSON.stringify(auth));

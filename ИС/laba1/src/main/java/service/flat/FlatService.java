@@ -5,18 +5,25 @@ import dto.FlatRequest;
 import dto.PageData;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
+import mapper.FlatMapper;
 import model.Coordinates;
 import model.Flat;
 import model.House;
 import repository.CoordinatesRepository;
 import repository.FlatRepository;
 import repository.HouseRepository;
+import repository.UserRepository;
+import service.auth.JwtService;
 import service.exception.BadRequestException;
+import service.exception.ForbiddenException;
 import service.exception.NotFoundException;
 import service.notification.ChangeNotifier;
 
 @Stateless
 public class FlatService {
+    @Inject
+    private FlatMapper flatMapper;
     @EJB
     private FlatRepository flatRepository;
     @EJB
@@ -25,40 +32,45 @@ public class FlatService {
     private CoordinatesRepository coordinatesRepository;
     @EJB
     private ChangeNotifier changeNotifier;
+    @EJB
+    private UserRepository userRepository;
 
     public PageData<FlatData> list(FlatSearch search) {
-        return flatRepository.list(search).map(FlatData::new);
+        return flatRepository.list(search).map(flatMapper::toData);
     }
 
-    public FlatData create(FlatRequest request) {
+    public FlatData create(FlatRequest request, JwtService.Identity identity) {
         validate(request);
 
         Flat flat = new Flat();
-        applyChanges(flat, request);
+        flat.setOwner(userRepository.getReference(identity.userId()));
+        applyChanges(flat, request, identity.userId());
         flatRepository.persist(flat);
         flatRepository.flush();
         changeNotifier.changed();
-        return new FlatData(flat);
+        return flatMapper.toData(flat, identity.username());
     }
 
     public FlatData find(int id) {
-        return new FlatData(requireFlat(id));
+        return flatMapper.toData(requireFlat(id));
     }
 
-    public FlatData update(int id, FlatRequest request) {
+    public FlatData update(int id, FlatRequest request, JwtService.Identity identity) {
         Flat flat = requireFlat(id);
+        requireOwner(flat, identity.userId());
 
         validate(request);
-        applyChanges(flat, request);
+        applyChanges(flat, request, identity.userId());
         flatRepository.flush();
         changeNotifier.changed();
-        return new FlatData(flat);
+        return flatMapper.toData(flat, identity.username());
     }
 
-    public FlatData delete(int id) {
+    public FlatData delete(int id, JwtService.Identity identity) {
         Flat flat = requireFlat(id);
+        requireOwner(flat, identity.userId());
 
-        FlatData deleted = new FlatData(flat);
+        FlatData deleted = flatMapper.toData(flat, identity.username());
         flatRepository.remove(flat);
         flatRepository.flush();
         changeNotifier.changed();
@@ -98,7 +110,13 @@ public class FlatService {
         return flat;
     }
 
-    private void applyChanges(Flat flat, FlatRequest request) {
+    private void requireOwner(Flat flat, long userId) {
+        if (flat.getOwnerId() == null || flat.getOwnerId() != userId) {
+            throw new ForbiddenException("Можно изменять и удалять только свои квартиры");
+        }
+    }
+
+    private void applyChanges(Flat flat, FlatRequest request, long userId) {
         Coordinates coordinates;
         if (request.coordinatesId != null) {
             if (request.coordinatesId <= 0) {
@@ -117,6 +135,7 @@ public class FlatService {
                 throw new BadRequestException("x and y must be finite; y must be at most 249");
             }
             coordinates = new Coordinates();
+            coordinates.setOwner(userRepository.getReference(userId));
             coordinates.setX(request.x);
             coordinates.setY(request.y);
             coordinatesRepository.persist(coordinates);

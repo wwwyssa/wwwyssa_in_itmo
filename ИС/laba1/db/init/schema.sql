@@ -1,6 +1,6 @@
 BEGIN;
 
-CREATE TABLE coordinates (
+CREATE TABLE IF NOT EXISTS coordinates (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     x REAL NOT NULL,
     y REAL NOT NULL,
@@ -8,7 +8,7 @@ CREATE TABLE coordinates (
     CONSTRAINT ck_coordinates_y_max CHECK (y <= 249)
 );
 
-CREATE TABLE house (
+CREATE TABLE IF NOT EXISTS house (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name TEXT NOT NULL,
     year BIGINT NOT NULL,
@@ -18,7 +18,7 @@ CREATE TABLE house (
     CONSTRAINT ck_house_floors_positive CHECK (number_of_floors > 0)
 );
 
-CREATE TABLE flat (
+CREATE TABLE IF NOT EXISTS flat (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name TEXT NOT NULL,
     coordinates_id BIGINT NOT NULL,
@@ -41,6 +41,6 @@ CREATE TABLE flat (
     CONSTRAINT ck_flat_view CHECK (view_type IN ('STREET', 'YARD', 'PARK', 'BAD', 'TERRIBLE')),
     CONSTRAINT ck_flat_transport CHECK (transport_type IS NULL OR transport_type IN ('FEW', 'LITTLE', 'NORMAL')),
     CONSTRAINT fk_flat_coordinates FOREIGN KEY (coordinates_id) REFERENCES coordinates(id) ON DELETE RESTRICT,
-    CONSTRAINT fk_flat_house FOREIGN KEY (house_id) REFERENCES house(id) ON DELETE RESTRICT
+    CONSTRAINT fk_flat_house FOREIGN KEY (house_id) REFERENCES house(id) ON DELETE CASCADE
 );
 COMMIT;

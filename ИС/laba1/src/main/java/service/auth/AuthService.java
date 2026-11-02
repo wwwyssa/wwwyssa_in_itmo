@@ -20,10 +20,11 @@ public class AuthService {
 
     public AuthData register(AuthRequest request) {
         String username = validate(request);
-        if (!userRepository.create(username, PasswordSupport.hash(request.password))) {
+        Long userId = userRepository.create(username, PasswordSupport.hash(request.password));
+        if (userId == null) {
             throw new ConflictException("Этот логин уже занят");
         }
-        return jwtService.issue(username);
+        return jwtService.issue(userId, username);
     }
 
     public AuthData login(AuthRequest request) {
@@ -32,7 +33,7 @@ public class AuthService {
         if (!PasswordSupport.matches(request.password, user == null ? null : user.getPasswordHash())) {
             throw new UnauthorizedException("Неверный логин или пароль");
         }
-        return jwtService.issue(user.getUsername());
+        return jwtService.issue(user.getId(), user.getUsername());
     }
 
     private String validate(AuthRequest request) {

@@ -22,6 +22,8 @@ configurations {
 
 dependencies {
     implementation 'com.nimbusds:nimbus-jose-jwt:10.10'
+    implementation 'org.mapstruct:mapstruct:1.6.3'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
     // WildFly 35 provides the Jakarta EE 10 APIs at runtime.
     providedCompile 'jakarta.platform:jakarta.jakartaee-web-api:10.0.0'
 

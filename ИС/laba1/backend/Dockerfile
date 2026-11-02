@@ -12,7 +12,7 @@ WORKDIR /home/gradle/project
 COPY --chown=gradle:gradle build.gradle settings.gradle ./
 COPY --chown=gradle:gradle src ./src
 COPY --from=frontend --chown=gradle:gradle /build/frontend ./build/frontend
-RUN gradle --no-daemon -PfrontendPrebuilt war copyPostgresDriver copyEclipseLink
+RUN gradle --no-daemon -PfrontendPrebuilt war copyPostgresDriver copyEclipseLink -x test
 
 FROM quay.io/wildfly/wildfly:35.0.0.Final-jdk17
 

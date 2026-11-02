@@ -37,18 +37,26 @@ function Workspace({ auth, current }) {
     function saved(message) { setNotice(message); refresh(); }
     function select(kind, onSelect) { open({ type: 'pick', kind, onSelect }); }
     function createReference(kind, onCreated) { open({ type: 'reference', kind, onCreated }); }
-    function action(kind, type, item) { open({ type: type === 'edit' ? 'edit' : 'view', kind, id: item.id }); }
+    function action(kind, type, item) {
+        if (type === 'delete') {
+            open({ type: 'delete', kind, item });
+            return;
+        }
+        open({ type: type === 'edit' ? 'edit' : 'view', kind, id: item.id });
+    }
     function renderModal(modal) {
         const onClose = () => close(modal.modalId);
         const props = { onClose };
-        if (modal.type === 'edit') return <FlatEditor key={modal.modalId} {...props} id={modal.id} onSaved={saved} onSelect={select} />;
+        if (modal.type === 'edit') return modal.kind === 'flats' ?
+            <FlatEditor key={modal.modalId} {...props} id={modal.id} onSaved={saved} onSelect={select} /> :
+            <ReferenceEditor key={modal.modalId} {...props} kind={modal.kind} id={modal.id} onSaved={saved} />;
         if (modal.type === 'reference') return <ReferenceEditor key={modal.modalId} {...props} kind={modal.kind} onSaved={saved} onCreated={modal.onCreated} />;
         if (modal.type === 'pick') return <ReferencePicker key={modal.modalId} {...props} kind={modal.kind} revision={revision} onSelect={modal.onSelect} onCreate={createReference} />;
         if (modal.type === 'lookup') return <LookupDialog key={modal.modalId} {...props} kind={modal.kind} onFound={id => open({ type: 'view', kind: modal.kind, id })} />;
-        if (modal.type === 'delete') return <DeleteDialog key={modal.modalId} {...props} flat={modal.flat} onSaved={saved} />;
+        if (modal.type === 'delete') return <DeleteDialog key={modal.modalId} {...props} kind={modal.kind} item={modal.item} onSaved={saved} />;
         return <ObjectView key={modal.modalId} {...props} kind={modal.kind} id={modal.id} revision={revision}
-            onEdit={() => { onClose(); open({ type: 'edit', id: modal.id }); }}
-            onDelete={flat => { onClose(); open({ type: 'delete', flat }); }} />;
+            onEdit={() => { onClose(); open({ type: 'edit', kind: modal.kind, id: modal.id }); }}
+            onDelete={item => { onClose(); open({ type: 'delete', kind: modal.kind, item }); }} />;
     }
     return <>
         <main>
@@ -57,7 +65,7 @@ function Workspace({ auth, current }) {
             {current === 'operations' ? <Operations revision={revision} onSelect={select} onAction={(type, item) => action('flats', type, item)} /> :
                 <ListPage key={current} kind={current} state={lists[current]} revision={revision} refresh={refresh}
                     setState={update => setLists(previous => ({ ...previous, [current]: update(previous[current]) }))}
-                    onCreate={() => current === 'flats' ? open({ type: 'edit' }) : createReference(current)}
+                    onCreate={() => current === 'flats' ? open({ type: 'edit', kind: 'flats' }) : createReference(current)}
                     onLookup={() => open({ type: 'lookup', kind: current })}
                     onAction={(type, item) => action(current, type, item)} />}
         </main>

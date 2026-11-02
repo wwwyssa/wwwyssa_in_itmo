@@ -47,7 +47,7 @@ export default function ListPage({ kind, state, setState, revision, refresh, onC
                 <Table items={resource.data?.items || []} columns={config.columns} sort={sort} direction={direction}
                     onSort={field => setState(previous => ({ ...previous, sort: field, page: 0,
                         direction: previous.sort === field && previous.direction === 'asc' ? 'desc' : 'asc' }))}
-                    onAction={onAction} actions={kind === 'flats' ? 'flat' : 'view'}
+                    onAction={onAction} actions="manage"
                     empty={resource.loading ? 'Загрузка…' : resource.error ? 'Не удалось загрузить записи.' :
                         Object.keys(filters).length ? 'Ничего не найдено. Измените фильтры или сбросьте их.' : 'Пока нет записей. ' + config.create + '.'} />
             </div>
