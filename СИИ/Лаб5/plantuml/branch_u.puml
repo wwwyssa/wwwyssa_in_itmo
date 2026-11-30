@@ -1,0 +1,47 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam nodesep 22
+skinparam ranksep 65
+skinparam ArrowColor #52616B
+skinparam rectangleBorderColor #52616B
+title Mushroom — ветвь gill-color = u (пурпурный)
+
+' Категории расшифрованы по документации UCI Mushroom:
+' https://archive.ics.uci.edu/dataset/73/mushroom
+
+rectangle "Цвет шляпки\ncap-color\nIG = 0.2774\np1 = 0.1015; n = 394" as N88 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 110" as N89 #DDF2DF
+rectangle "Цвет ножки ниже кольца\nstalk-color-below-ring\nIG = 0.1569\np1 = 0.1061; n = 132" as N90 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 39" as N91 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 41" as N92 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.2692\nn = 52" as N93 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 116" as N94 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 14" as N95 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 3" as N96 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 3" as N97 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 0.7500\nn = 16" as N98 #FADDDD
+
+N88 --> N89 : e (красный)
+N88 --> N90 : g (серый)
+N88 --> N94 : n (коричневый)
+N88 --> N95 : p (розовый)
+N88 --> N96 : r (зелёный)
+N88 --> N97 : u (пурпурный)
+N88 --> N98 : w (белый)
+N90 --> N91 : g (серый)
+N90 --> N92 : p (розовый)
+N90 --> N93 : w (белый)
+
+legend bottom left
+p1 — доля ядовитых грибов в обучающем узле
+n — количество обучающих объектов; IG — информационный выигрыш
+Класс листа: 1 при p1 >= 0.5, иначе 0
+Голубой — проверка признака; зелёный — класс 0; красный — класс 1
+На стрелках: код категории и его расшифровка
+endlegend
+@enduml

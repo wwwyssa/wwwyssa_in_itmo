@@ -1,0 +1,43 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam nodesep 22
+skinparam ranksep 65
+skinparam ArrowColor #52616B
+skinparam rectangleBorderColor #52616B
+title Mushroom — ветвь gill-color = k (чёрный)
+
+' Категории расшифрованы по документации UCI Mushroom:
+' https://archive.ics.uci.edu/dataset/73/mushroom
+
+rectangle "Цвет шляпки\ncap-color\nIG = 0.1172\np1 = 0.1641; n = 329" as N32 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 66" as N33 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.2051\np1 = 0.3140; n = 86" as N34 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 26" as N35 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.4500\nn = 60" as N36 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.0651\np1 = 0.2061; n = 131" as N37 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 23" as N38 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.2500\nn = 108" as N39 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 46" as N40 #DDF2DF
+
+N32 --> N33 : g (серый)
+N32 --> N34 : n (коричневый)
+N32 --> N37 : w (белый)
+N32 --> N40 : y (жёлтый)
+N34 --> N35 : f (волокнистая)
+N34 --> N36 : s (гладкая)
+N37 --> N38 : f (волокнистая)
+N37 --> N39 : s (гладкая)
+
+legend bottom left
+p1 — доля ядовитых грибов в обучающем узле
+n — количество обучающих объектов; IG — информационный выигрыш
+Класс листа: 1 при p1 >= 0.5, иначе 0
+Голубой — проверка признака; зелёный — класс 0; красный — класс 1
+На стрелках: код категории и его расшифровка
+endlegend
+@enduml

@@ -1,0 +1,75 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam nodesep 22
+skinparam ranksep 65
+skinparam ArrowColor #52616B
+skinparam rectangleBorderColor #52616B
+title Mushroom — ветвь gill-color = p (розовый)
+
+' Категории расшифрованы по документации UCI Mushroom:
+' https://archive.ics.uci.edu/dataset/73/mushroom
+
+rectangle "Цвет ножки ниже кольца\nstalk-color-below-ring\nIG = 0.3692\np1 = 0.4188; n = 1182" as N62 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 114" as N63 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 118" as N64 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 118" as N65 #FADDDD
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.9988\np1 = 0.4796; n = 221" as N66 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 106" as N67 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 115" as N68 #DDF2DF
+rectangle "Цвет шляпки\ncap-color\nIG = 0.2041\np1 = 0.2570; n = 611" as N69 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 26" as N70 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 43" as N71 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.0636\np1 = 0.1988; n = 171" as N72 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.3714\nn = 35" as N73 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 21" as N74 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.1826\nn = 115" as N75 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.0538\np1 = 0.1643; n = 140" as N76 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 26" as N77 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.2018\nn = 114" as N78 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 11" as N79 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 4" as N80 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 4" as N81 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.0884\np1 = 0.3621; n = 174" as N82 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.2895\nn = 38" as N83 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 19" as N84 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.4444\nn = 117" as N85 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 38" as N86 #DDF2DF
+
+N62 --> N63 : b (палевый)
+N62 --> N64 : g (серый)
+N62 --> N65 : n (коричневый)
+N62 --> N66 : p (розовый)
+N62 --> N69 : w (белый)
+N66 --> N67 : k (шелковистая)
+N66 --> N68 : s (гладкая)
+N69 --> N70 : b (палевый)
+N69 --> N71 : e (красный)
+N69 --> N72 : g (серый)
+N69 --> N76 : n (коричневый)
+N69 --> N79 : p (розовый)
+N69 --> N80 : r (зелёный)
+N69 --> N81 : u (пурпурный)
+N69 --> N82 : w (белый)
+N69 --> N86 : y (жёлтый)
+N72 --> N73 : f (волокнистая)
+N72 --> N74 : k (шелковистая)
+N72 --> N75 : s (гладкая)
+N76 --> N77 : f (волокнистая)
+N76 --> N78 : s (гладкая)
+N82 --> N83 : f (волокнистая)
+N82 --> N84 : k (шелковистая)
+N82 --> N85 : s (гладкая)
+
+legend bottom left
+p1 — доля ядовитых грибов в обучающем узле
+n — количество обучающих объектов; IG — информационный выигрыш
+Класс листа: 1 при p1 >= 0.5, иначе 0
+Голубой — проверка признака; зелёный — класс 0; красный — класс 1
+На стрелках: код категории и его расшифровка
+endlegend
+@enduml

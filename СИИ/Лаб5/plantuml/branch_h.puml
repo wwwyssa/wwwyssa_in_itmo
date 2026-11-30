@@ -1,0 +1,53 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam nodesep 22
+skinparam ranksep 65
+skinparam ArrowColor #52616B
+skinparam rectangleBorderColor #52616B
+title Mushroom — ветвь gill-color = h (шоколадный)
+
+' Категории расшифрованы по документации UCI Mushroom:
+' https://archive.ics.uci.edu/dataset/73/mushroom
+
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.4775\np1 = 0.7194; n = 588" as N18 #DDEBFF
+rectangle "Цвет шляпки\ncap-color\nIG = 0.2718\np1 = 0.3529; n = 119" as N19 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 11" as N20 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.3750\nn = 40" as N21 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 25" as N22 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.3721\nn = 43" as N23 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 343" as N24 #FADDDD
+rectangle "Цвет шляпки\ncap-color\nIG = 0.3431\np1 = 0.3016; n = 126" as N25 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 14" as N26 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.3500\nn = 40" as N27 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 30" as N28 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 3" as N29 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 3" as N30 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.2778\nn = 36" as N31 #DDF2DF
+
+N18 --> N19 : f (волокнистая)
+N18 --> N24 : k (шелковистая)
+N18 --> N25 : s (гладкая)
+N19 --> N20 : b (палевый)
+N19 --> N21 : g (серый)
+N19 --> N22 : n (коричневый)
+N19 --> N23 : w (белый)
+N25 --> N26 : b (палевый)
+N25 --> N27 : g (серый)
+N25 --> N28 : n (коричневый)
+N25 --> N29 : r (зелёный)
+N25 --> N30 : u (пурпурный)
+N25 --> N31 : w (белый)
+
+legend bottom left
+p1 — доля ядовитых грибов в обучающем узле
+n — количество обучающих объектов; IG — информационный выигрыш
+Класс листа: 1 при p1 >= 0.5, иначе 0
+Голубой — проверка признака; зелёный — класс 0; красный — класс 1
+На стрелках: код категории и его расшифровка
+endlegend
+@enduml

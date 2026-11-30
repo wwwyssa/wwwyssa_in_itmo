@@ -1,0 +1,55 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam nodesep 22
+skinparam ranksep 65
+skinparam ArrowColor #52616B
+skinparam rectangleBorderColor #52616B
+title Mushroom — ветвь gill-color = g (серый)
+
+' Категории расшифрованы по документации UCI Mushroom:
+' https://archive.ics.uci.edu/dataset/73/mushroom
+
+rectangle "Цвет ножки ниже кольца\nstalk-color-below-ring\nIG = 0.5686\np1 = 0.6791; n = 589" as N3 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 114" as N4 #FADDDD
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 109" as N5 #FADDDD
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 117" as N6 #FADDDD
+rectangle "Цвет шляпки\ncap-color\nIG = 0.3089\np1 = 0.2410; n = 249" as N7 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 7" as N8 #FADDDD
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.1422\np1 = 0.2321; n = 56" as N9 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 17" as N10 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.3333\nn = 39" as N11 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 8" as N12 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 19" as N13 #FADDDD
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.0541\np1 = 0.1892; n = 111" as N14 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 18" as N15 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.2258\nn = 93" as N16 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 48" as N17 #DDF2DF
+
+N3 --> N4 : b (палевый)
+N3 --> N5 : n (коричневый)
+N3 --> N6 : p (розовый)
+N3 --> N7 : w (белый)
+N7 --> N8 : b (палевый)
+N7 --> N9 : g (серый)
+N7 --> N12 : n (коричневый)
+N7 --> N13 : p (розовый)
+N7 --> N14 : w (белый)
+N7 --> N17 : y (жёлтый)
+N9 --> N10 : k (шелковистая)
+N9 --> N11 : s (гладкая)
+N14 --> N15 : k (шелковистая)
+N14 --> N16 : s (гладкая)
+
+legend bottom left
+p1 — доля ядовитых грибов в обучающем узле
+n — количество обучающих объектов; IG — информационный выигрыш
+Класс листа: 1 при p1 >= 0.5, иначе 0
+Голубой — проверка признака; зелёный — класс 0; красный — класс 1
+На стрелках: код категории и его расшифровка
+endlegend
+@enduml

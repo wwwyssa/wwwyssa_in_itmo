@@ -1,0 +1,51 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam nodesep 22
+skinparam ranksep 65
+skinparam ArrowColor #52616B
+skinparam rectangleBorderColor #52616B
+title Mushroom — первый уровень дерева
+
+' Категории расшифрованы по документации UCI Mushroom:
+' https://archive.ics.uci.edu/dataset/73/mushroom
+
+rectangle "Цвет пластинок\ngill-color\nIG = 0.4105\np1 = 0.4821; n = 6499" as N0 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 1370" as N1 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 80" as N2 #DDF2DF
+rectangle "Цвет ножки ниже кольца\nstalk-color-below-ring\nIG = 0.5686\np1 = 0.6791; n = 589\nПоддерево: branch_g.puml" as N3 #FFF0CC
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.4775\np1 = 0.7194; n = 588\nПоддерево: branch_h.puml" as N18 #FFF0CC
+rectangle "Цвет шляпки\ncap-color\nIG = 0.1172\np1 = 0.1641; n = 329\nПоддерево: branch_k.puml" as N32 #FFF0CC
+rectangle "Цвет шляпки\ncap-color\nIG = 0.1172\np1 = 0.1173; n = 844\nПоддерево: branch_n.puml" as N41 #FFF0CC
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 51" as N61 #DDF2DF
+rectangle "Цвет ножки ниже кольца\nstalk-color-below-ring\nIG = 0.3692\np1 = 0.4188; n = 1182\nПоддерево: branch_p.puml" as N62 #FFF0CC
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 24" as N87 #FADDDD
+rectangle "Цвет шляпки\ncap-color\nIG = 0.2774\np1 = 0.1015; n = 394\nПоддерево: branch_u.puml" as N88 #FFF0CC
+rectangle "Цвет ножки ниже кольца\nstalk-color-below-ring\nIG = 0.1739\np1 = 0.2119; n = 972\nПоддерево: branch_w.puml" as N99 #FFF0CC
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.8680\np1 = 0.2895; n = 76\nПоддерево: branch_y.puml" as N129 #FFF0CC
+
+N0 --> N1 : b (палевый)
+N0 --> N2 : e (красный)
+N0 --> N3 : g (серый)
+N0 --> N18 : h (шоколадный)
+N0 --> N32 : k (чёрный)
+N0 --> N41 : n (коричневый)
+N0 --> N61 : o (оранжевый)
+N0 --> N62 : p (розовый)
+N0 --> N87 : r (зелёный)
+N0 --> N88 : u (пурпурный)
+N0 --> N99 : w (белый)
+N0 --> N129 : y (жёлтый)
+
+legend bottom left
+p1 — доля ядовитых грибов в обучающем узле
+n — количество обучающих объектов; IG — информационный выигрыш
+Класс листа: 1 при p1 >= 0.5, иначе 0
+Голубой — проверка признака; зелёный — класс 0; красный — класс 1
+Жёлтый — поддерево показано отдельно
+endlegend
+@enduml

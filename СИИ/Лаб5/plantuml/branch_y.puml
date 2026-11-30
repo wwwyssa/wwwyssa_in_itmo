@@ -1,0 +1,33 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam nodesep 22
+skinparam ranksep 65
+skinparam ArrowColor #52616B
+skinparam rectangleBorderColor #52616B
+title Mushroom — ветвь gill-color = y (жёлтый)
+
+' Категории расшифрованы по документации UCI Mushroom:
+' https://archive.ics.uci.edu/dataset/73/mushroom
+
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.8680\np1 = 0.2895; n = 76" as N129 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 18" as N130 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 54" as N131 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 4" as N132 #FADDDD
+
+N129 --> N130 : k (шелковистая)
+N129 --> N131 : s (гладкая)
+N129 --> N132 : y (чешуйчатая)
+
+legend bottom left
+p1 — доля ядовитых грибов в обучающем узле
+n — количество обучающих объектов; IG — информационный выигрыш
+Класс листа: 1 при p1 >= 0.5, иначе 0
+Голубой — проверка признака; зелёный — класс 0; красный — класс 1
+На стрелках: код категории и его расшифровка
+endlegend
+@enduml

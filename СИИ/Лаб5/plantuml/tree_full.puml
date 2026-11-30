@@ -1,0 +1,291 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam nodesep 22
+skinparam ranksep 65
+skinparam ArrowColor #52616B
+skinparam rectangleBorderColor #52616B
+title Mushroom — полное дерево решений
+
+' Категории расшифрованы по документации UCI Mushroom:
+' https://archive.ics.uci.edu/dataset/73/mushroom
+
+rectangle "Цвет пластинок\ngill-color\nIG = 0.4105\np1 = 0.4821; n = 6499" as N0 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 1370" as N1 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 80" as N2 #DDF2DF
+rectangle "Цвет ножки ниже кольца\nstalk-color-below-ring\nIG = 0.5686\np1 = 0.6791; n = 589" as N3 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 114" as N4 #FADDDD
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 109" as N5 #FADDDD
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 117" as N6 #FADDDD
+rectangle "Цвет шляпки\ncap-color\nIG = 0.3089\np1 = 0.2410; n = 249" as N7 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 7" as N8 #FADDDD
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.1422\np1 = 0.2321; n = 56" as N9 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 17" as N10 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.3333\nn = 39" as N11 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 8" as N12 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 19" as N13 #FADDDD
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.0541\np1 = 0.1892; n = 111" as N14 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 18" as N15 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.2258\nn = 93" as N16 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 48" as N17 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.4775\np1 = 0.7194; n = 588" as N18 #DDEBFF
+rectangle "Цвет шляпки\ncap-color\nIG = 0.2718\np1 = 0.3529; n = 119" as N19 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 11" as N20 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.3750\nn = 40" as N21 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 25" as N22 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.3721\nn = 43" as N23 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 343" as N24 #FADDDD
+rectangle "Цвет шляпки\ncap-color\nIG = 0.3431\np1 = 0.3016; n = 126" as N25 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 14" as N26 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.3500\nn = 40" as N27 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 30" as N28 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 3" as N29 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 3" as N30 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.2778\nn = 36" as N31 #DDF2DF
+rectangle "Цвет шляпки\ncap-color\nIG = 0.1172\np1 = 0.1641; n = 329" as N32 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 66" as N33 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.2051\np1 = 0.3140; n = 86" as N34 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 26" as N35 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.4500\nn = 60" as N36 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.0651\np1 = 0.2061; n = 131" as N37 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 23" as N38 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.2500\nn = 108" as N39 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 46" as N40 #DDF2DF
+rectangle "Цвет шляпки\ncap-color\nIG = 0.1172\np1 = 0.1173; n = 844" as N41 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 110" as N42 #DDF2DF
+rectangle "Цвет ножки ниже кольца\nstalk-color-below-ring\nIG = 0.0540\np1 = 0.0714; n = 196" as N43 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 37" as N44 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 40" as N45 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.0489\np1 = 0.1176; n = 119" as N46 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 28" as N47 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.1538\nn = 91" as N48 #DDF2DF
+rectangle "Цвет ножки ниже кольца\nstalk-color-below-ring\nIG = 0.0981\np1 = 0.1043; n = 278" as N49 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 35" as N50 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 52" as N51 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 39" as N52 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.0681\np1 = 0.1908; n = 152" as N53 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 30" as N54 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.2377\nn = 122" as N55 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 12" as N56 #FADDDD
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.0951\np1 = 0.2803; n = 157" as N57 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 28" as N58 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.3411\nn = 129" as N59 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 91" as N60 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 51" as N61 #DDF2DF
+rectangle "Цвет ножки ниже кольца\nstalk-color-below-ring\nIG = 0.3692\np1 = 0.4188; n = 1182" as N62 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 114" as N63 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 118" as N64 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 118" as N65 #FADDDD
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.9988\np1 = 0.4796; n = 221" as N66 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 106" as N67 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 115" as N68 #DDF2DF
+rectangle "Цвет шляпки\ncap-color\nIG = 0.2041\np1 = 0.2570; n = 611" as N69 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 26" as N70 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 43" as N71 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.0636\np1 = 0.1988; n = 171" as N72 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.3714\nn = 35" as N73 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 21" as N74 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.1826\nn = 115" as N75 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.0538\np1 = 0.1643; n = 140" as N76 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 26" as N77 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.2018\nn = 114" as N78 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 11" as N79 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 4" as N80 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 4" as N81 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.0884\np1 = 0.3621; n = 174" as N82 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.2895\nn = 38" as N83 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 19" as N84 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.4444\nn = 117" as N85 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 38" as N86 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 24" as N87 #FADDDD
+rectangle "Цвет шляпки\ncap-color\nIG = 0.2774\np1 = 0.1015; n = 394" as N88 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 110" as N89 #DDF2DF
+rectangle "Цвет ножки ниже кольца\nstalk-color-below-ring\nIG = 0.1569\np1 = 0.1061; n = 132" as N90 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 39" as N91 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 41" as N92 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.2692\nn = 52" as N93 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 116" as N94 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 14" as N95 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 3" as N96 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 3" as N97 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 0.7500\nn = 16" as N98 #FADDDD
+rectangle "Цвет ножки ниже кольца\nstalk-color-below-ring\nIG = 0.1739\np1 = 0.2119; n = 972" as N99 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 13" as N100 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 39" as N101 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 111" as N102 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.5917\np1 = 0.1429; n = 63" as N103 #DDEBFF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 19" as N104 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 9" as N105 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 21" as N106 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 14" as N107 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 120" as N108 #DDF2DF
+rectangle "Цвет шляпки\ncap-color\nIG = 0.1939\np1 = 0.2754; n = 610" as N109 #DDEBFF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.1402\np1 = 0.7660; n = 47" as N110 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 14" as N111 #FADDDD
+rectangle "Ядовитый (класс 1)\np1 = 0.6667\nn = 33" as N112 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 6" as N113 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 44" as N114 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.3487\np1 = 0.2381; n = 105" as N115 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 13" as N116 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 21" as N117 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.1690\nn = 71" as N118 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.2478\nn = 113" as N119 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.3810\nn = 21" as N120 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 3" as N121 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 4" as N122 #DDF2DF
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.1919\np1 = 0.4128; n = 172" as N123 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 15" as N124 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 18" as N125 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.4029\nn = 139" as N126 #DDF2DF
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 95" as N127 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 16" as N128 #FADDDD
+rectangle "Поверхность ножки выше кольца\nstalk-surface-above-ring\nIG = 0.8680\np1 = 0.2895; n = 76" as N129 #DDEBFF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 18" as N130 #FADDDD
+rectangle "Съедобный (класс 0)\np1 = 0.0000\nn = 54" as N131 #DDF2DF
+rectangle "Ядовитый (класс 1)\np1 = 1.0000\nn = 4" as N132 #FADDDD
+
+N0 --> N1 : b (палевый)
+N0 --> N2 : e (красный)
+N0 --> N3 : g (серый)
+N0 --> N18 : h (шоколадный)
+N0 --> N32 : k (чёрный)
+N0 --> N41 : n (коричневый)
+N0 --> N61 : o (оранжевый)
+N0 --> N62 : p (розовый)
+N0 --> N87 : r (зелёный)
+N0 --> N88 : u (пурпурный)
+N0 --> N99 : w (белый)
+N0 --> N129 : y (жёлтый)
+N3 --> N4 : b (палевый)
+N3 --> N5 : n (коричневый)
+N3 --> N6 : p (розовый)
+N3 --> N7 : w (белый)
+N7 --> N8 : b (палевый)
+N7 --> N9 : g (серый)
+N7 --> N12 : n (коричневый)
+N7 --> N13 : p (розовый)
+N7 --> N14 : w (белый)
+N7 --> N17 : y (жёлтый)
+N9 --> N10 : k (шелковистая)
+N9 --> N11 : s (гладкая)
+N14 --> N15 : k (шелковистая)
+N14 --> N16 : s (гладкая)
+N18 --> N19 : f (волокнистая)
+N18 --> N24 : k (шелковистая)
+N18 --> N25 : s (гладкая)
+N19 --> N20 : b (палевый)
+N19 --> N21 : g (серый)
+N19 --> N22 : n (коричневый)
+N19 --> N23 : w (белый)
+N25 --> N26 : b (палевый)
+N25 --> N27 : g (серый)
+N25 --> N28 : n (коричневый)
+N25 --> N29 : r (зелёный)
+N25 --> N30 : u (пурпурный)
+N25 --> N31 : w (белый)
+N32 --> N33 : g (серый)
+N32 --> N34 : n (коричневый)
+N32 --> N37 : w (белый)
+N32 --> N40 : y (жёлтый)
+N34 --> N35 : f (волокнистая)
+N34 --> N36 : s (гладкая)
+N37 --> N38 : f (волокнистая)
+N37 --> N39 : s (гладкая)
+N41 --> N42 : e (красный)
+N41 --> N43 : g (серый)
+N41 --> N49 : n (коричневый)
+N41 --> N56 : p (розовый)
+N41 --> N57 : w (белый)
+N41 --> N60 : y (жёлтый)
+N43 --> N44 : g (серый)
+N43 --> N45 : p (розовый)
+N43 --> N46 : w (белый)
+N46 --> N47 : f (волокнистая)
+N46 --> N48 : s (гладкая)
+N49 --> N50 : g (серый)
+N49 --> N51 : o (оранжевый)
+N49 --> N52 : p (розовый)
+N49 --> N53 : w (белый)
+N53 --> N54 : f (волокнистая)
+N53 --> N55 : s (гладкая)
+N57 --> N58 : f (волокнистая)
+N57 --> N59 : s (гладкая)
+N62 --> N63 : b (палевый)
+N62 --> N64 : g (серый)
+N62 --> N65 : n (коричневый)
+N62 --> N66 : p (розовый)
+N62 --> N69 : w (белый)
+N66 --> N67 : k (шелковистая)
+N66 --> N68 : s (гладкая)
+N69 --> N70 : b (палевый)
+N69 --> N71 : e (красный)
+N69 --> N72 : g (серый)
+N69 --> N76 : n (коричневый)
+N69 --> N79 : p (розовый)
+N69 --> N80 : r (зелёный)
+N69 --> N81 : u (пурпурный)
+N69 --> N82 : w (белый)
+N69 --> N86 : y (жёлтый)
+N72 --> N73 : f (волокнистая)
+N72 --> N74 : k (шелковистая)
+N72 --> N75 : s (гладкая)
+N76 --> N77 : f (волокнистая)
+N76 --> N78 : s (гладкая)
+N82 --> N83 : f (волокнистая)
+N82 --> N84 : k (шелковистая)
+N82 --> N85 : s (гладкая)
+N88 --> N89 : e (красный)
+N88 --> N90 : g (серый)
+N88 --> N94 : n (коричневый)
+N88 --> N95 : p (розовый)
+N88 --> N96 : r (зелёный)
+N88 --> N97 : u (пурпурный)
+N88 --> N98 : w (белый)
+N90 --> N91 : g (серый)
+N90 --> N92 : p (розовый)
+N90 --> N93 : w (белый)
+N99 --> N100 : c (коричный)
+N99 --> N101 : e (красный)
+N99 --> N102 : g (серый)
+N99 --> N103 : n (коричневый)
+N99 --> N108 : p (розовый)
+N99 --> N109 : w (белый)
+N99 --> N128 : y (жёлтый)
+N103 --> N104 : f (волокнистая)
+N103 --> N105 : k (шелковистая)
+N103 --> N106 : s (гладкая)
+N103 --> N107 : y (чешуйчатая)
+N109 --> N110 : b (палевый)
+N109 --> N113 : c (коричный)
+N109 --> N114 : e (красный)
+N109 --> N115 : g (серый)
+N109 --> N119 : n (коричневый)
+N109 --> N120 : p (розовый)
+N109 --> N121 : r (зелёный)
+N109 --> N122 : u (пурпурный)
+N109 --> N123 : w (белый)
+N109 --> N127 : y (жёлтый)
+N110 --> N111 : f (волокнистая)
+N110 --> N112 : s (гладкая)
+N115 --> N116 : f (волокнистая)
+N115 --> N117 : k (шелковистая)
+N115 --> N118 : s (гладкая)
+N123 --> N124 : f (волокнистая)
+N123 --> N125 : k (шелковистая)
+N123 --> N126 : s (гладкая)
+N129 --> N130 : k (шелковистая)
+N129 --> N131 : s (гладкая)
+N129 --> N132 : y (чешуйчатая)
+
+legend bottom left
+p1 — доля ядовитых грибов в обучающем узле
+n — количество обучающих объектов; IG — информационный выигрыш
+Класс листа: 1 при p1 >= 0.5, иначе 0
+Голубой — проверка признака; зелёный — класс 0; красный — класс 1
+На стрелках: код категории и его расшифровка
+endlegend
+@enduml
